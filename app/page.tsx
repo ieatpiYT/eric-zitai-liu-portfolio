@@ -23,6 +23,16 @@ const SHARK_DEFS = (
 
 const projects = [
   {
+    name: "Ryluno",
+    sub: "A thoughtful practice loop for technical interviews",
+    body: "Built an interview-practice app that takes the guesswork out of when to revisit a coding problem. Four review rules space sessions from six hours to 90 days based on how a problem went and a 1–5 confidence rating.",
+    extra: "A study planner schedules sessions up to 28 days ahead in any IANA timezone, accounting for daylight-saving changes while blocking overlaps and past start times. Eight interactive charts sit on validated local storage with JSON backup and recovery—no accounts or remote APIs.",
+    stats: [["8", "interactive charts"], ["28 days", "planning horizon"], ["1–5", "confidence rating"]],
+    tags: "TypeScript, React 19, TanStack Start, Tailwind CSS, Recharts, Vitest",
+    href: "",
+    cta: "Live demo",
+  },
+  {
     name: "Rashomon",
     sub: "3D crime reconstruction from witness testimony",
     body: "Built at Cal Hacks 13.0 in 36 hours with a team of 3. I wrote the AI extraction pipeline that turns witness testimony into event graphs using Claude Sonnet 5.5 with 7 tool schemas, 5 of them strict. A validator rejects unknown landmarks, actors, invalid time intervals, and any event without a cited source utterance, so every event traces back to the witness's own words.",
@@ -56,13 +66,23 @@ const projects = [
 
 const jobs = [
   {
+    when: "Nov 2026 to now",
+    role: "Product Operations",
+    org: "Wajo AI",
+    points: [
+      "Built working AI agents for automated task execution, implementing workflow logic, tool-calling, and state management end-to-end.",
+      "Stress-tested real task workflows in Fo and translated reliability and UX failures into structured feedback for product priorities.",
+      "Demonstrated AI engineering prototypes to student developer communities through live demos.",
+    ],
+  },
+  {
     when: "Sep 2026 to now",
     role: "Curriculum Development Intern",
     org: "Cuddles Learning",
     points: [
-      "Cut resource development time by 30% by evaluating educational tools and AI-powered workflows.",
-      "Raised student engagement by 50% with project-based lessons built around problem-solving and logic.",
-      "Improved learning outcomes by 20% and resource reuse by 25% by iterating on student feedback and building reusable materials with instructors.",
+      "Cut resource development time by 30% by evaluating educational tools, digital platforms, and AI-powered workflows.",
+      "Raised student engagement by 50%, learning outcomes by 20%, and resource reuse by 25% with reusable, project-based materials iterated on student feedback.",
+      "Documented AI-powered workflows and tool recommendations for the team to reuse across future resources.",
     ],
   },
   {
@@ -72,6 +92,7 @@ const jobs = [
     points: [
       "Led programmers, 3D artists, and designers to launch a Roblox game with 10,000+ monthly visits.",
       "Built the gameplay logic, player interaction, and progression systems in Lua.",
+      "Worked across programming, artwork, and design to bring the game together as a ready-to-play experience.",
     ],
   },
 ];
@@ -92,6 +113,7 @@ export default function Home() {
           <div className="links">
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
             <a href="#contact">Contact</a>
           </div>
         </nav>
@@ -99,14 +121,15 @@ export default function Home() {
         <section id="top" className="hero">
           <div className="copy">
             <h1>
-              <span className="line"><span style={{ ["--i" as string]: 0 }}>Real-time systems,</span></span>
-              <span className="line"><span style={{ ["--i" as string]: 1 }}>and tools people</span></span>
-              <span className="line"><span style={{ ["--i" as string]: 2 }}>can trust.</span></span>
+              <span className="line"><span style={{ ["--i" as string]: 0 }}>Software with</span></span>
+              <span className="line"><span style={{ ["--i" as string]: 1 }}>a reason to</span></span>
+              <span className="line"><span style={{ ["--i" as string]: 2 }}>trust it.</span></span>
             </h1>
             <p className="intro">
-              I&apos;m Eric Zitai Liu, a computer science student at McMaster University. I build multiplayer
-              games, low-latency networking, and AI tools that show their sources, most recently Rashomon at
-              Cal Hacks and GrantCurrent for WaterAid Canada.
+              I&apos;m Eric Zitai Liu, a computer science student at McMaster University. I build useful
+              software—from real-time multiplayer systems to AI workflows that stay grounded in their sources.
+              Lately, I&apos;ve been working on interview practice, witness-led 3D reconstruction, and AI product
+              operations.
             </p>
             <div className="cta">
               <a className="btn solid" href="#work">See my work</a>
@@ -126,14 +149,15 @@ export default function Home() {
         </section>
 
         <section id="work" className="sec">
-          <h2 className="head">Work</h2>
-          {projects.map((p) => (
+          <h2 className="head">Selected work</h2>
+          {projects.map((p, index) => (
             <article className="proj" key={p.name}>
               <div>
+                <p className="project-index">PROJECT / {String(index + 1).padStart(2, "0")}</p>
                 <h3>{p.name}</h3>
                 <p className="sub">{p.sub}</p>
                 <p className="tags">{p.tags}</p>
-                <a className="link" href={p.href} target="_blank" rel="noreferrer">{p.cta}</a>
+                {p.href && <a className="link" href={p.href} target="_blank" rel="noreferrer">{p.cta}</a>}
               </div>
               <div>
                 <p>{p.body}</p>
@@ -159,20 +183,28 @@ export default function Home() {
               </div>
             </article>
           ))}
-          <article className="job">
-            <p className="when">Graduating Jun 2030</p>
+        </section>
+
+        <section id="education" className="sec">
+          <h2 className="head">Education</h2>
+          <article className="job education">
+            <p className="when">Hamilton, ON · Jun 2030</p>
             <div>
               <h3>McMaster University</h3>
-              <ul><li>Bachelor of Applied Science in Computer Science.</li></ul>
+              <p className="degree">Bachelor of Applied Science in Computer Science</p>
             </div>
           </article>
+        </section>
+
+        <section id="skills" className="sec">
+          <h2 className="head">Tools I use</h2>
           <p className="skills">
             <b>Languages</b> Python, TypeScript, JavaScript, Java, C++, C, SQL, Lua, Haskell, HTML5, CSS3<br />
-            <b>AI and LLMs</b> Claude API, tool calling, structured outputs, prompt engineering, voice AI (Cartesia), output validation<br />
-            <b>Backend</b> Node.js, Express.js, FastAPI, REST APIs, webhooks, WebSockets, WebRTC, Socket.io, Nginx, binary serialization<br />
+            <b>AI &amp; LLMs</b> Claude API, tool calling, structured outputs, prompt engineering, voice AI (Cartesia), output validation, Claude Code<br />
+            <b>Backend</b> Node.js, Express.js, FastAPI, REST APIs, webhooks, WebSockets, WebRTC, Nginx, binary serialization<br />
             <b>Frontend</b> React, React Three Fiber, Three.js, PixiJS, Vite<br />
-            <b>Data</b> PostgreSQL, SQLite, SpacetimeDB, data analysis in Python<br />
-            <b>DevOps</b> Docker, Railway, Vercel, Git, GitHub, pnpm
+            <b>Data</b> PostgreSQL, SQLite, SpacetimeDB, data analysis, sensitivity analysis, decision models<br />
+            <b>DevOps</b> Docker, Railway, Vercel, Git, GitHub
           </p>
         </section>
 
