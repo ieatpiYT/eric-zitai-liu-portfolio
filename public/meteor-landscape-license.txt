@@ -1,0 +1,10 @@
+Asset: meteor-landscape.jpg
+Title: Landscape-wilderness-mountain-meadow-hill-lake-694751.jpg
+Source: https://commons.wikimedia.org/wiki/File:Landscape-wilderness-mountain-meadow-hill-lake-694751.jpg
+License: CC0 1.0 Universal (public domain dedication)
+
+Asset: meteor-rock.jpg
+Title: Mars_stone.jpg
+Source: https://commons.wikimedia.org/wiki/File:Mars_stone.jpg
+Credit: NASA/JPL-Caltech
+License: Public domain

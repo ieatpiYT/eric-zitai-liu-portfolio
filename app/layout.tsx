@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description:
     "Eric Zitai Liu is a Computer Science student at McMaster University building real-time systems, multiplayer games, and decision tools.",
   metadataBase: new URL("https://ericzitailiu.com"),
+  icons: {
+    icon: "/favicon.ico",
+  },
   openGraph: {
     title: "Eric Liu | Software Engineer & Developer",
     description: "Real-time systems, and tools people can trust.",
