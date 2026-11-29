@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeteorIntro } from "./components/meteor-intro";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +25,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400..600&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <MeteorIntro>{children}</MeteorIntro>
+      </body>
     </html>
   );
 }

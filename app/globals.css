@@ -12,6 +12,52 @@ a { color: inherit; text-decoration: none; }
 ::selection { background: var(--gold); color: var(--abyss); }
 a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
 
+@property --meteor-reveal-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.meteor-stage { position: relative; min-height: 100vh; }
+.meteor-site { transform-origin: center top; }
+.meteor-site--hidden { opacity: 0; transform: scale(.98); }
+.meteor-site--enter { animation: meteor-site-enter .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes meteor-site-enter {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+.meteor-intro { position: fixed; z-index: 9999; inset: 0; overflow: hidden; background: #030711; color: #fff; cursor: pointer; isolation: isolate; }
+.meteor-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.meteor-intro::after { position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle at 53% 46%, #fffef4, rgba(255,244,218,.7) 25%, transparent 72%); content: ""; opacity: 0; pointer-events: none; }
+.meteor-intro--impact { animation: meteor-shake .3s ease-in-out; }
+.meteor-intro--impact::after { animation: meteor-flash .36s ease-out both; }
+@keyframes meteor-shake {
+  0%, 100% { transform: translate(0, 0); }
+  18% { transform: translate(-8px, 5px); }
+  36% { transform: translate(6px, -7px); }
+  54% { transform: translate(-5px, -3px); }
+  72% { transform: translate(7px, 4px); }
+}
+@keyframes meteor-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.meteor-intro--reveal {
+  --meteor-reveal-radius: 0px;
+  -webkit-mask-image: radial-gradient(circle at 53% 46%, transparent 0, transparent var(--meteor-reveal-radius), #000 calc(var(--meteor-reveal-radius) + 1px));
+  mask-image: radial-gradient(circle at 53% 46%, transparent 0, transparent var(--meteor-reveal-radius), #000 calc(var(--meteor-reveal-radius) + 1px));
+  animation: meteor-radial-reveal .9s cubic-bezier(.2,.7,.25,1) forwards;
+}
+@keyframes meteor-radial-reveal {
+  to { --meteor-reveal-radius: 150vmax; }
+}
+.meteor-skip { position: absolute; z-index: 2; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); padding: 10px 18px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(3,7,17,.62); color: #fff; font: 500 .9rem/1.2 var(--sans); cursor: pointer; backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
+.meteor-skip:hover { border-color: #fff; background: rgba(255,255,255,.14); }
+.meteor-skip:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@supports not (mask-image: radial-gradient(circle, transparent, black)) {
+  .meteor-intro--reveal { animation: meteor-overlay-fade .9s ease-out forwards; }
+  @keyframes meteor-overlay-fade { to { opacity: 0; } }
+}
+
 /* the water */
 .sea, .caustics, .abyss { position: fixed; inset: 0; pointer-events: none; }
 .sea { z-index: -3; background: linear-gradient(180deg, var(--surf) 0%, var(--mid) 38%, var(--deep) 75%, var(--abyss) 100%); }
@@ -127,4 +173,5 @@ h1 { margin: 0; font: 350 clamp(2.6rem, 6.2vw, 5.2rem)/1.04 var(--serif); letter
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .shark { display: none; }
+  .meteor-site--enter { animation-duration: .4s !important; }
 }
