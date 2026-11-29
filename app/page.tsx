@@ -29,8 +29,8 @@ const projects = [
     extra: "A study planner schedules sessions up to 28 days ahead in any IANA timezone, accounting for daylight-saving changes while blocking overlaps and past start times. Eight interactive charts sit on validated local storage with JSON backup and recovery—no accounts or remote APIs.",
     stats: [["8", "interactive charts"], ["28 days", "planning horizon"], ["1–5", "confidence rating"]],
     tags: "TypeScript, React 19, TanStack Start, Tailwind CSS, Recharts, Vitest",
-    href: "",
-    cta: "Live demo",
+    href: "https://ryluno.vercel.app/",
+    cta: "Live Demo",
   },
   {
     name: "Rashomon",
@@ -40,7 +40,7 @@ const projects = [
     stats: [["36h", "hackathon build"], ["7", "tool schemas"], ["3", "hardened webhook routes"]],
     tags: "TypeScript, SpacetimeDB, Claude API, Cartesia, React Three Fiber",
     href: "https://github.com/iamab0b/rashomon",
-    cta: "Read the source",
+    cta: "Source Code",
   },
   {
     name: "GrantCurrent",
@@ -49,8 +49,8 @@ const projects = [
     extra: "I also analyzed a synthetic history of 104 applications. 59% of fundraising hours went to lost bids, and one award made up 74% of all funding, so I added a check that excludes it.",
     stats: [["8", "eligibility gates"], ["7", "fit criteria"], ["28", "public sources"]],
     tags: "Python, FastAPI, SQLite, Nginx, Docker, Railway",
-    href: "https://tinyurl.com/GrantCurrent",
-    cta: "Open the live demo",
+    href: "https://github.com/ieatpiYT/GrantCurrent",
+    cta: "Source Code",
   },
   {
     name: "duels.io",
@@ -60,7 +60,7 @@ const projects = [
     stats: [["30%", "less bandwidth than JSON"], ["25%", "less server overhead"], ["20%", "lower latency"]],
     tags: "TypeScript, Node.js, WebSockets, WebRTC, PixiJS, Vite",
     href: "https://github.com/ieatpiYT/duels.io",
-    cta: "Read the source",
+    cta: "Source code",
   },
 ];
 
