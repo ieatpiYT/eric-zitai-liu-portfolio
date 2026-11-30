@@ -371,18 +371,20 @@ function Hero() {
             <span className="hi">hi 👋</span>
           </div>
           <div className="hero-pills">
-            <span className="pill yellow bob-a">builder</span>
-            <span className="pill orange bob-b">engineer</span>
+            <span className="pill yellow bob-a">Ryluno</span>
+            <span className="pill orange bob-b">duels.io</span>
+            <span className="pill yellow bob-a">Rashomon</span>
+            <span className="pill orange bob-b">Vexcel</span>
           </div>
         </div>
 
         <h1>
           {/* EDIT: name / school */}
           <span className="h1-name">Eric Zitai Liu</span>
-          <span className="h1-muted">a computer science student @ McMaster University</span>
+          <span className="h1-muted">CS @ McMaster University</span>
           <span className="h1-name">
-             bridging <span className="tag-mono">&lt;software&gt;</span> and{" "}
-            <em className="tag-serif">AI</em>
+             building <span className="tag-mono">&lt;software&gt;</span> you can{" "}
+            <em className="tag-serif">trust</em>
           </span>
         </h1>
 
