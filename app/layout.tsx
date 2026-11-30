@@ -1,3 +1,7 @@
+/*
+layout.tsx
+*/
+
 import type { Metadata } from "next";
 import { MeteorIntro } from "./components/meteor-intro";
 import "./globals.css";
@@ -25,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400..600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..600&family=Playfair+Display:ital,wght@1,400..600&display=swap"
         />
       </head>
       <body>

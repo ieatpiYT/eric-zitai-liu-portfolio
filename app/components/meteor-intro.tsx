@@ -1,3 +1,7 @@
+/*
+meteor-intro.tsx
+*/
+
 "use client";
 
 import { gsap } from "gsap";
