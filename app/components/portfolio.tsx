@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { education, jobs, projects, skills, tools, type Project } from "../data";
 import { CaseStudy } from "./case-study";
+import { ProjectPreview } from "./project-preview";
 
 /* ───────── Dot-matrix logos (15 x 15) ───────── */
 /* "." = empty dot, other characters map to a color in `colors` */
@@ -415,6 +416,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
           <img className="thumb-img" src={p.image} alt="" />
         ) : (
           <>
+            <ProjectPreview project={p} />
             <span className="thumb-name">{p.name}</span>
             <span className="thumb-chips">
               {p.metrics.slice(0, 2).map(([n, l]) => (

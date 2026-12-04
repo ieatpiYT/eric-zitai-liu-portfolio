@@ -31,7 +31,7 @@ export const projects: Project[] = [
     blurb:
       "A practice loop for technical interviews that tells you exactly when to revisit a coding problem, based on how it went.",
     accent: "yellow",
-    preview: "Ryluno.png",
+    preview: "/Ryluno.png",
     links: [{ label: "Live Demo", href: "https://ryluno.vercel.app/" }],
     overview:
       "An interview-practice app that takes the guesswork out of when to revisit a coding problem. Four review rules space sessions from six hours to 90 days based on how a problem went and a 1–5 confidence rating.",
@@ -239,7 +239,7 @@ export const projects: Project[] = [
       "Funding intelligence for WaterAid Canada that scores every funder on eligibility and fit, and flags unknowns instead of guessing.",
     accent: "green",
     image: "",
-    preview: "GrantCurrent.jpeg",
+    preview: "/GrantCurrent.jpeg",
     links: [{ label: "Source Code", href: "https://github.com/ieatpiYT/GrantCurrent" }],
     overview:
       "Built at The Foundry hackathon for a two-person fundraising team that can't chase every grant. I wrote the decision engine that scores each Canadian funder on hard eligibility gates and weighted strategic fit.",
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     blurb:
       "A real-time multiplayer browser game with an authoritative server and binary state over WebRTC at 60 FPS.",
     accent: "purple",
-    preview: "duels.png",
+    preview: "/duels.png",
     links: [{ label: "Source code", href: "https://github.com/ieatpiYT/duels.io" }],
     overview:
       "An authoritative Node.js server keeps every player's state in sync, while the TypeScript and PixiJS client holds 60 FPS. Game state travels as binary over WebRTC DataChannels, with WebSockets handling signaling.",
