@@ -32,6 +32,7 @@ export const projects: Project[] = [
       "A practice loop for technical interviews that tells you exactly when to revisit a coding problem, based on how it went.",
     accent: "yellow",
     preview: "/Ryluno.png",
+    youtube: "https://x.com/zitai_z/status/2129511997779906899?a=2emoQNKI33b3lQkJgVo&s=20",
     links: [{ label: "Live Demo", href: "https://ryluno.vercel.app/" }],
     overview:
       "An interview-practice app that takes the guesswork out of when to revisit a coding problem. Four review rules space sessions from six hours to 90 days based on how a problem went and a 1–5 confidence rating.",
