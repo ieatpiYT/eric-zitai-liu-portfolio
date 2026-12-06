@@ -11,6 +11,10 @@ function getYouTubeId(input: string): string | null {
   return /^[a-zA-Z0-9_-]{11}$/.test(input.trim()) ? input.trim() : null;
 }
 
+function isXVideoUrl(input: string): boolean {
+  return /^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/[^/]+\/status\/\d+/i.test(input.trim());
+}
+
 function YouTubeEmbed({
   url,
   title,
@@ -113,6 +117,53 @@ function YouTubeEmbed({
   );
 }
 
+function XVideoLink({ url, title }: { url: string; title: string }) {
+  return (
+    <div style={{ width: "100%", minWidth: 0 }}>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Play ${title} video on X`}
+        style={{
+          position: "relative",
+          display: "grid",
+          width: "100%",
+          aspectRatio: "16 / 9",
+          placeItems: "center",
+          overflow: "hidden",
+          background: "linear-gradient(135deg, #101010, #27313b)",
+          color: "#fff",
+          textDecoration: "none",
+        }}
+      >
+        <span style={{ display: "grid", gap: 12, placeItems: "center", textAlign: "center" }}>
+          <span
+            aria-hidden="true"
+            style={{
+              display: "grid",
+              width: 72,
+              height: 72,
+              placeItems: "center",
+              borderRadius: "50%",
+              background: "#fff",
+              color: "#000",
+              fontSize: 30,
+              fontWeight: 800,
+            }}
+          >
+            ▶
+          </span>
+          <span style={{ fontWeight: 700 }}>Play on X ↗</span>
+        </span>
+      </a>
+      <a href={url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 8 }}>
+        Watch on X ↗
+      </a>
+    </div>
+  );
+}
+
 
 export function CaseStudy({ project: p, onClose }: { project: Project; onClose: () => void }) {
   const root = useRef<HTMLDialogElement>(null);
@@ -194,7 +245,9 @@ export function CaseStudy({ project: p, onClose }: { project: Project; onClose: 
           ))}
 
           <div className="bcard b-preview">
-            {p.youtube ? (
+            {p.youtube && isXVideoUrl(p.youtube) ? (
+              <XVideoLink key={p.slug} url={p.youtube} title={p.name} />
+            ) : p.youtube ? (
               <YouTubeEmbed key={p.slug} url={p.youtube} title={p.name} />
             ) : p.preview ? (
               // eslint-disable-next-line @next/next/no-img-element

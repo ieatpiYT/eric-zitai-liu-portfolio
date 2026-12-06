@@ -13,7 +13,7 @@ export type Project = {
   accent: Accent;
   image?: string; // EDIT: optional thumbnail, e.g. "/projects/ryluno.png" (put file in /public)
   preview?: string; // EDIT: optional UI screenshot for the case study
-  youtube?: string; // paste any YouTube URL or video ID
+  youtube?: string; // paste a YouTube URL/ID or an X status URL
   links: { label: string; href: string }[]; // first link = primary button
   overview: string;
   metrics: [string, string][]; // exactly 3
@@ -31,7 +31,6 @@ export const projects: Project[] = [
     blurb:
       "A practice loop for technical interviews that tells you exactly when to revisit a coding problem, based on how it went.",
     accent: "yellow",
-    preview: "/Ryluno.png",
     youtube: "https://x.com/zitai_z/status/2129511997779906899?a=2emoQNKI33b3lQkJgVo&s=20",
     links: [{ label: "Live Demo", href: "https://ryluno.vercel.app/" }],
     overview:
